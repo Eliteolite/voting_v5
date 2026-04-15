@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vote - NTIC KANO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>NTIC - KANO</h1>
+  <p>SRC Election Voting Page</p>
+</header>
+<div class="card wide">
+  <h2>Cast Your Vote</h2>
+  <form id="voteForm" class="grid">
+    <div class="box"><h3>SRC Co-Leader</h3><select name="SRC Co-Leader"><option>Candidate A</option><option>Candidate B</option></select></div>
+    <div class="box"><h3>SRC Assist. Co-Leader</h3><select name="SRC Assist. Co-Leader"><option>Candidate A</option><option>Candidate B</option></select></div>
+    <div class="box"><h3>Well-being Ambassador</h3><select name="Well-being Ambassador"><option>Candidate A</option><option>Candidate B</option></select></div>
+    <div class="box"><h3>SRC Secretary</h3><select name="SRC Secretary"><option>Candidate A</option><option>Candidate B</option></select></div>
+    <div class="box"><h3>Event Organizer</h3><select name="Event Organizer"><option>Candidate A</option><option>Candidate B</option></select></div>
+    <div class="box"><h3>Sports Captain</h3><select name="Sports Captain"><option>Candidate A</option><option>Candidate B</option></select></div>
+    <div class="box"><h3>Library Assistant</h3><select name="Library Assistant"><option>Candidate A</option><option>Candidate B</option></select></div>
+    <div class="box"><h3>Hostel Coordinator</h3><select name="Hostel Coordinator"><option>Candidate A</option><option>Candidate B</option></select></div>
+    <div class="box"><h3>Dining Hall Coordinator</h3><select name="Dining Hall Coordinator"><option>Candidate A</option><option>Candidate B</option></select></div>
+    <div class="box"><h3>School Amereah</h3><select name="School Amereah"><option>Candidate A</option><option>Candidate B</option></select></div>
+    <div class="box"><h3>School Sister</h3><select name="School Sister"><option>Candidate A</option><option>Candidate B</option></select></div>
+    <div style="grid-column:1/-1;text-align:center;">
+      <button type="submit">Submit Vote</button>
+    </div>
+  </form>
+</div>
+<script>
+document.getElementById("voteForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  let user = localStorage.getItem("currentUser");
+  let votes = JSON.parse(localStorage.getItem("votes") || "{}");
+  let form = new FormData(this);
+  for (let [position, choice] of form.entries()) {
+    if (!votes[position]) votes[position] = {};
+    votes[position][choice] = (votes[position][choice] || 0) + 1;
+  }
+  let voters = JSON.parse(localStorage.getItem("voters") || "[]");
+  voters.push(user);
+  localStorage.setItem("votes", JSON.stringify(votes));
+  localStorage.setItem("voters", JSON.stringify(voters));
+  window.location.href = "thankyou.html";
+});
+</script>
+</body>
+</html>

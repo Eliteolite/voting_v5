@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NTIC - KANO Voting Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>NTIC - KANO</h1>
+  <p>SRC Election Portal</p>
+</header>
+<div class="card center">
+  <h2>Student Login</h2>
+  <input id="username" placeholder="Enter Student ID">
+  <button onclick="login()">Continue</button>
+  <p id="msg"></p>
+</div>
+<script>
+function login() {
+  let user = document.getElementById("username").value.trim();
+  if (!user) return;
+  let voters = JSON.parse(localStorage.getItem("voters") || "[]");
+  if (voters.includes(user)) {
+    document.getElementById("msg").innerText = "You have already voted.";
+    return;
+  }
+  localStorage.setItem("currentUser", user);
+  window.location.href = "vote.html";
+}
+</script>
+</body>
+</html>
